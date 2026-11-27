@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Poet Coder</title>
+<meta name="description" content="Projects, writing, and talks by The Poet Coder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c09; --panel:#10130e; --line:#1f251a; --fg:#d9e2d0; --dim:#7a8771; --green:#7dff6a; --green-2:#4fd13f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15px/1.7 "JetBrains Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(700px 420px at 15% -8%,rgba(125,255,106,.11),transparent 70%),
+             radial-gradient(500px 340px at 105% 20%,rgba(125,255,106,.05),transparent 70%)}
+::selection{background:var(--green);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font-size:13px;color:var(--dim)}
+nav .path b{color:var(--green);font-weight:500}
+nav ul{display:flex;gap:22px;list-style:none}
+nav a{transition:color .2s}
+nav a:hover{color:var(--green)}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.lockup{font-family:"Courier Prime",monospace;font-weight:400;font-size:clamp(38px,10vw,104px);line-height:1.05;letter-spacing:-.02em;color:var(--green);
+  text-shadow:0 0 28px rgba(125,255,106,.35);cursor:pointer;-webkit-user-select:none;user-select:none}
+/* "Poet" is an SVG sized to the box the HTML text had: 174.36 x 105 units at font-size 100 (advance 181.5 minus letter-spacing) */
+.lockup .poet{display:inline-block;width:1.7436em;height:1.05em;vertical-align:-.17em;overflow:visible;fill:currentColor;
+  font-family:"Kaushan Script",cursive;font-size:1.12em;margin:0 .16em 0 .08em;
+  transform:rotate(-8deg) translateY(-.12em);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+.lockup:hover .poet{transform:rotate(-14deg) translateY(-.22em) scale(1.06)}
+.lockup .ch{position:relative}
+.lockup.typing .ch{visibility:hidden}
+.lockup.typing .ch.on{visibility:visible}
+.lockup .ch.cur::after{content:"";visibility:visible;position:absolute;left:0;top:.12em;bottom:.08em;width:.6em;background:var(--green);box-shadow:0 0 28px rgba(125,255,106,.35)}
+.lockup .ch.blink::after{animation:blink 1.1s steps(1) infinite}
+.intro{margin-top:30px;max-width:640px;color:var(--fg);font-size:16px}
+.intro .p{color:var(--green)}
+.caret{display:inline-block;width:.6em;height:1.1em;background:var(--green);vertical-align:-.18em;margin-left:4px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* verse */
+[hidden]{display:none!important}
+.verse{margin:52px 0 10px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel),transparent);overflow:hidden;
+  display:grid;grid-template-rows:auto 1fr;transition:grid-template-rows .35s ease,opacity .25s,transform .25s}
+.verse-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);transition:border-color .35s}
+.lights{display:flex;gap:8px}
+.dot{position:relative;width:12px;height:12px;border:0;padding:0;border-radius:50%;background:#2a3124;cursor:pointer;
+  display:grid;place-items:center;font:700 10px/1 system-ui,sans-serif;color:transparent;transition:background .15s}
+.dot::after{content:"";position:absolute;inset:-4px}
+.lights:hover .dot,.dot:focus-visible{color:rgba(0,0,0,.55)}
+.lights:hover .close,.close:focus-visible{background:#ff5f57}
+.lights:hover .min,.min:focus-visible{background:#febc2e}
+.lights:hover .max,.max:focus-visible{background:#28c840}
+.dot:focus-visible{outline:1px solid var(--green);outline-offset:2px}
+.verse-bar .t{margin-left:8px}
+#next{margin-left:auto;background:none;border:1px solid var(--line);color:var(--dim);font:inherit;padding:3px 10px;border-radius:6px;cursor:pointer;transition:.2s}
+#next:hover{color:var(--bg);background:var(--green);border-color:var(--green)}
+.verse-body{min-height:0;overflow:hidden}
+.vb{padding:26px 26px 22px;min-height:150px}
+.verse.min{grid-template-rows:auto 0fr}
+.verse.min .verse-bar{border-bottom-color:transparent}
+.verse.closing{opacity:0;transform:scale(.97)}
+.verse.max{position:fixed;inset:4vh 4vw;z-index:50;margin:0;background:var(--panel)}
+.verse.max .vb{height:100%;display:flex;flex-direction:column;justify-content:center;padding:6vw}
+.verse.max blockquote{font-size:clamp(26px,4.4vw,52px)}
+.verse.max figcaption{font-size:15px}
+.scrim{position:fixed;inset:0;z-index:49;background:rgba(4,5,3,.88)}
+.ph{margin:52px 0 10px}
+.relaunch{display:block;width:100%;margin:52px 0 10px;padding:14px 16px;text-align:left;background:none;border:1px dashed var(--line);border-radius:12px;
+  color:var(--dim);font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.relaunch .p{color:var(--green)}
+.relaunch:hover{border-color:var(--green);color:var(--fg)}
+.verse blockquote{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(20px,3vw,27px);line-height:1.45;color:#eef5e8}
+.verse figcaption{margin-top:14px;font-size:13px;color:var(--dim);opacity:0}
+.verse figcaption.on{opacity:1;transition:opacity .4s}
+.verse figcaption a{color:var(--green);border-bottom:1px dashed rgba(125,255,106,.4)}
+.verse .tc{display:inline-block;width:2px;height:1em;background:var(--green);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+.hint{font-size:12px;color:var(--dim);margin-top:10px}
+kbd{font:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--fg)}
+
+/* sections */
+section{padding:56px 0 8px}
+h2{font-size:14px;font-weight:500;color:var(--dim);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+h2 b{color:var(--green);font-weight:500}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px 20px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(125,255,106,.55);box-shadow:0 10px 40px -12px rgba(125,255,106,.25)}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{font-size:17px;font-weight:700;color:#f1f7ec}
+.card h3::before{content:"./";color:var(--green);font-weight:400}
+.card .arrow{color:var(--dim);transition:transform .25s,color .25s}
+.card:hover .arrow{color:var(--green);transform:translate(3px,-3px)}
+.card p{color:#b9c4b0;font-size:14px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--dim)}
+.meta .star{color:#e7d36a}
+.tag::before{content:"#";color:var(--green-2)}
+.card.feature{grid-column:span 2;padding:26px;background:
+  radial-gradient(400px 200px at 100% 0%,rgba(255,140,40,.14),transparent 70%),var(--panel)}
+.card.feature h3{font-size:22px}
+.badge.dim{background:none;color:var(--dim);border:1px solid var(--line);font-weight:500}
+.badge{font-size:11px;color:var(--bg);background:var(--green);padding:1px 7px;border-radius:99px;font-weight:700;margin-left:8px;vertical-align:3px}
+.games{display:flex;flex-wrap:wrap;gap:6px}
+.games span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:#c7d1bd;background:#0c0f0a;transition:.2s}
+.card.feature:hover .games span{border-color:#5a3d1d;color:#ffc27a}
+.card.feature:hover .games span:nth-child(odd){transform:rotate(-3deg)}
+.card.feature:hover .games span:nth-child(even){transform:rotate(3deg)}
+
+/* log rows */
+.log{list-style:none;border-top:1px solid var(--line)}
+.log li a{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:baseline;padding:14px 10px;border-bottom:1px solid var(--line);transition:background .2s}
+.log li a:hover{background:rgba(125,255,106,.06)}
+.log .k{font-size:12px;color:var(--green-2)}
+.log .n{color:#f1f7ec;font-weight:500}
+.log .d{display:block;color:var(--dim);font-size:13px;font-weight:400}
+.log .ar{color:var(--dim)}
+.log li a:hover .ar{color:var(--green)}
+
+footer{padding:70px 0 50px;color:var(--dim);font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 30px}
+.links a{border:1px solid var(--line);padding:7px 14px;border-radius:8px;transition:.2s}
+.links a:hover{border-color:var(--green);color:var(--green)}
+
+@media (max-width:700px){
+  nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .card.feature{grid-column:auto}
+  .log li a{grid-template-columns:1fr auto}
+  .log .k{grid-column:1/-1;margin-bottom:-12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="path">~/<b>thepoetcoder</b></span>
+    <ul><li><a href="#projects">projects</a></li><li><a href="#writing">writing</a></li><li><a href="#talks">talks</a></li><li><a href="#contact">contact</a></li></ul>
+  </nav>
+
+  <header class="hero">
+    <h1 class="lockup" id="lockup" aria-label="The Poet Coder"><span class="ch">T</span><span class="ch">h</span><span class="ch">e</span><svg class="poet" viewBox="0 -88 174.36 105" aria-hidden="true">
+      <mask id="pen" maskUnits="userSpaceOnUse" x="-40" y="-130" width="260" height="170">
+        <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2">
+          <path pathLength="1" stroke-width="18" d="M47,-64 Q33,-30 19,5"/>
+          <path pathLength="1" stroke-width="18" d="M17,-59 C28,-68 45,-73 62,-72 C80,-69 80,-50 70,-40 C62,-32 50,-28 39,-29"/>
+          <path pathLength="1" stroke-width="20" transform="translate(-1.786)" d="M104,-44 C98,-47 93,-42 89,-36 C84,-28 77,-17 77,-9 C77,-2 81,-1 86,-2 C97,-5 106,-18 105,-32 C105,-38 106,-39 111,-38"/>
+          <path pathLength="1" stroke-width="16" transform="translate(-3.572)" d="M124,-16 C135,-22 148,-32 151,-41 C153,-47 143,-47 136,-42 C124,-34 116,-22 118,-9 C120,2 130,3 138,0 C143,-3 147,-8 150,-12"/>
+          <path pathLength="1" stroke-width="20" transform="translate(-5.358)" d="M188,-60 C181,-46 172,-26 166,-10 C162,1 168,5 176,2 C180,0 183,-2 185,-4"/>
+          <path pathLength="1" stroke-width="14" transform="translate(-5.358)" d="M161,-41 L192,-42"/>
+        </g>
+      </mask>
+      <text x="0" y="0" font-size="100" letter-spacing="-1.786">Poet</text>
+    </svg><span class="ch">C</span><span class="ch">o</span><span class="ch">d</span><span class="ch">e</span><span class="ch">r</span><span class="ch end"></span></h1>
+
+    <figure class="verse" id="verse" aria-live="polite">
+      <div class="verse-bar">
+        <span class="lights">
+          <button class="dot close" type="button" aria-label="Close">&times;</button>
+          <button class="dot min" type="button" aria-label="Minimize">&minus;</button>
+          <button class="dot max" type="button" aria-label="Maximize">+</button>
+        </span>
+        <span class="t">verse.py</span><button id="next" type="button">&#8635; another</button>
+      </div>
+      <div class="verse-body"><div class="vb">
+        <blockquote id="q"></blockquote>
+        <figcaption id="qa"></figcaption>
+      </div></div>
+    </figure>
+    <div class="ph" id="ph" hidden></div>
+    <div class="scrim" id="scrim" hidden></div>
+    <button class="relaunch" id="relaunch" type="button" hidden><span class="p">$</span> python verse.py<span class="caret"></span></button>
+    <p class="hint">press <kbd>space</kbd> for another verse</p>
+  </header>
+
+  <section id="projects">
+    <h2><b>$</b> ls projects/</h2>
+    <div class="grid">
+      <a class="card feature" href="https://www.deepfriedgames.net/" target="_blank" rel="noopener">
+        <div class="top"><h3>deep-fried-games<span class="badge">NEW</span></h3><span class="arrow">&#8599;</span></div>
+        <p>All the simple games you know and love, deep fried until they're barely recognizable. Vibe-coded with my kids.</p>
+        <div class="games"><span>snake</span><span>hangman</span><span>space rocks</span><span>tile merge</span><span>paddle ball</span><span>memory match</span><span>four in a row</span><span>buried treasure</span><span>word scramble</span><span>fall down</span><span>tic-tac-toe</span></div>
+        <div class="meta"><span class="tag">nextjs</span><span class="tag">typescript</span><span>11 games</span></div>
+      </a>
+      <a class="card" href="https://github.com/ThePoetCoder/On-It-Boss" target="_blank" rel="noopener">
+        <div class="top"><h3>on-it-boss<span class="badge dim">AUG 2025</span></h3><span class="arrow">&#8599;</span></div>
+        <p>A snapshot from August 2025: plain English in, Power Query out. Describe what you want done to a table, and it writes the M code, applies it in the workbook you have open, and saves each result to a history you can replay without asking the model again. It was the first of its kind.</p>
+        <div class="meta"><span class="tag">vba</span><span class="tag">llm</span><span class="star">&#9733; 5</span></div>
+      </a>
+      <a class="card" href="https://github.com/ThePoetCoder/APL-to-NumPy/blob/main/APL%20to%20NumPy.ipynb" target="_blank" rel="noopener">
+        <div class="top"><h3>apl-to-numpy</h3><span class="arrow">&#8599;</span></div>
+        <p>Every APL primitive translated into executable NumPy, tested against the examples from tryapl.org.</p>
+        <div class="meta"><span class="tag">python</span><span class="tag">numpy</span><span class="star">&#9733; 28</span></div>
+      </a>
+      <a class="card" href="https://github.com/ThePoetCoder/safexl" target="_blank" rel="noopener">
+        <div class="top"><h3>safexl</h3><span class="arrow">&#8599;</span></div>
+        <p>A pip-installable pywin32 wrapper for automating Excel safely, with automatic cleanup of COM objects.</p>
+        <div class="meta"><span class="tag">python</span><span class="tag">pypi</span><span class="star">&#9733; 13</span></div>
+      </a>
+      <a class="card" href="/Hooked/hooked.html" target="_blank" rel="noopener">
+        <div class="top"><h3>hooked</h3><span class="arrow">&#8599;</span></div>
+        <p>My own song, split into four guitar parts and dealt as a hand of cards. Flip a card to change which part plays in each section.</p>
+        <div class="meta"><span class="tag">webaudio</span><span class="tag">original-music</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="writing">
+    <h2><b>$</b> cat writing/*</h2>
+    <ul class="log">
+      <li><a href="https://github.com/ThePoetCoder/EssenceAndExpression/blob/main/Essence%20and%20Expression.ipynb" target="_blank" rel="noopener"><span class="k">notebook</span><span class="n">Essence &amp; Expression<span class="d">A journey through the infinite possibilities encoded in files</span></span><span class="ar">&#8599;</span></a></li>
+      <li><a href="https://github.com/ThePoetCoder/Python-for-VBA-Devs" target="_blank" rel="noopener"><span class="k">guide</span><span class="n">Python for VBA Devs<span class="d">A Rosetta Stone for VBA developers getting into Python &middot; &#9733; 13</span></span><span class="ar">&#8599;</span></a></li>
+      <li><a href="https://github.com/ThePoetCoder/Excel-Beginner-To-Advanced" target="_blank" rel="noopener"><span class="k">workbooks</span><span class="n">Excel: Beginner to Advanced<span class="d">Three workbooks that teach by example &middot; &#9733; 8</span></span><span class="ar">&#8599;</span></a></li>
+      <li><a href="https://medium.com/@thepoetcoder/base-basics-in-python-809e5200b570" target="_blank" rel="noopener"><span class="k">article</span><span class="n">Base Basics in Python<span class="d">The most common number bases in computing, explored in Python</span></span><span class="ar">&#8599;</span></a></li>
+    </ul>
+  </section>
+
+  <section id="talks">
+    <h2><b>$</b> play talks/</h2>
+    <ul class="log">
+      <li><a href="https://www.youtube.com/watch?v=_Om5u3jGupU" target="_blank" rel="noopener"><span class="k">2025-09-16</span><span class="n">Essence &amp; Expression<span class="d">PyHou &middot; Houston Python meetup</span></span><span class="ar">&#9654;</span></a></li>
+    </ul>
+  </section>
+
+  <footer id="contact">
+    <h2><b>$</b> contact --me</h2>
+    <div class="links">
+      <a href="mailto:thepoetcoder@gmail.com">email</a>
+      <a href="https://www.github.com/ThePoetCoder" target="_blank" rel="noopener">github</a>
+      <a href="https://www.linkedin.com/in/thepoetcoder" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://www.youtube.com/@ThePoetCoder" target="_blank" rel="noopener">youtube</a>
+      <a href="https://www.reddit.com/u/thepoetcoder" target="_blank" rel="noopener">reddit</a>
+    </div>
+    <p>&copy; <span id="y"></span> The Poet Coder &middot; exit 0</p>
+  </footer>
+</div>
+
+<script>
+const QUOTES=[
+ ["Fled is that music:—Do I wake or sleep?","Keats","https://www.poetryfoundation.org/poems/44479/ode-to-a-nightingale"],
+ ["Heard melodies are sweet, but those unheard are sweeter","Keats","https://www.poetryfoundation.org/poems/44477/ode-on-a-grecian-urn"],
+ ["'Beauty is Truth, Truth Beauty,'—that is all ye know on earth, and all ye need to know.","Keats","https://www.poetryfoundation.org/poems/44477/ode-on-a-grecian-urn"],
+ ["Love is not love which alters when it alteration finds","Shakespeare","https://www.poetryfoundation.org/poems/45106/sonnet-116-let-me-not-to-the-marriage-of-true-minds"],
+ ["Water can be boiled in a pot, or if you have no pot, over a fire in your cupped hands.","Jollimore","https://www.troyjollimore.com/"],
+ ["Is this world other than what I see?","Adonis","https://www.poetryfoundation.org/poets/adonis"],
+ ["I'll tell you what I'll inherit: the margins","Doty","https://www.poetryfoundation.org/poems/44139/homo-will-not-inherit"],
+ ["Without thinking at all I was my foolish aunt, I—we—were falling, falling","Bishop","https://poets.org/poem/waiting-room"],
+ ["In this short life that only lasts an hour, how much — how little — is within our power?","Dickinson","https://www.poetryfoundation.org/poems/56456/in-this-short-life-that-only-lasts-an-hour-1292"],
+ ["You're thinking about this too much. Slow down. Nothing bad will happen.","Prufer","https://www.poetryfoundation.org/poetrymagazine/poems/52972/in-a-beautiful-country"],
+ ["Let us go then, you and I, when the evening is spread out against the sky","Eliot","https://www.poetryfoundation.org/poetrymagazine/poems/44212/the-love-song-of-j-alfred-prufrock"]
+];
+const q=document.getElementById('q'),qa=document.getElementById('qa');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let idx=Math.floor(Math.random()*QUOTES.length),timer=null;
+function show(){
+  const [text,who,url]=QUOTES[idx];
+  clearTimeout(timer);qa.classList.remove('on');
+  qa.innerHTML='&mdash; <a href="'+url+'" target="_blank" rel="noopener">'+who+'</a>';
+  if(reduce){q.textContent='“'+text+'”';qa.classList.add('on');return}
+  const full='“'+text+'”';let i=0;
+  (function tick(){q.innerHTML=full.slice(0,i).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<span class="tc"></span>';
+    if(i++<full.length)timer=setTimeout(tick,22+Math.random()*30);else qa.classList.add('on')})();
+}
+const verse=document.getElementById('verse'),ph=document.getElementById('ph'),scrim=document.getElementById('scrim'),relaunch=document.getElementById('relaunch');
+const [bClose,bMin,bMax]=verse.querySelectorAll('.dot');
+let closeT=null;
+function setMax(on){
+  if(on===verse.classList.contains('max'))return;
+  if(on){ph.style.height=verse.offsetHeight+'px';setMin(false)}
+  ph.hidden=scrim.hidden=!on;
+  verse.classList.toggle('max',on);
+  document.body.style.overflow=on?'hidden':'';
+  bMax.setAttribute('aria-label',on?'Restore size':'Maximize');
+}
+function setMin(on){
+  if(on)setMax(false);
+  verse.classList.toggle('min',on);
+  bMin.setAttribute('aria-label',on?'Restore':'Minimize');
+}
+function closeVerse(){
+  setMax(false);clearTimeout(timer);
+  verse.classList.add('closing');
+  closeT=setTimeout(()=>{verse.hidden=true;verse.classList.remove('closing');setMin(false);relaunch.hidden=false;relaunch.focus()},reduce?0:250);
+}
+function next(){
+  clearTimeout(closeT);verse.classList.remove('closing');
+  verse.hidden=false;relaunch.hidden=true;setMin(false);
+  idx=(idx+1+Math.floor(Math.random()*(QUOTES.length-1)))%QUOTES.length;show();
+}
+// blur after mouse clicks so space keeps meaning "another verse"
+const click=fn=>e=>{fn();if(e.detail)e.currentTarget.blur()};
+bClose.onclick=click(closeVerse);
+bMin.onclick=click(()=>setMin(!verse.classList.contains('min')));
+bMax.onclick=click(()=>setMax(!verse.classList.contains('max')));
+scrim.onclick=()=>setMax(false);
+relaunch.onclick=next;
+document.getElementById('next').onclick=next;
+addEventListener('keydown',e=>{
+  if(e.key==='Escape')setMax(false);
+  if(e.code==='Space'&&!/INPUT|TEXTAREA|BUTTON|A/.test(e.target.tagName)){e.preventDefault();next()}
+});
+// title: type the mono letters, handwrite "Poet" by drawing the pen strokes in the mask
+const lock=document.getElementById('lockup'),ink=lock.querySelector('text'),pens=[...lock.querySelectorAll('mask path')],chs=[...lock.querySelectorAll('.ch')];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let run=0;
+async function writeTitle(){
+  if(reduce)return;
+  const me=++run,ok=()=>me===run;
+  const cursor=(c,blink)=>{chs.forEach(x=>x.classList.remove('cur','blink'));if(c)c.classList.add('cur',...(blink?['blink']:[]))};
+  const type=async list=>{for(const c of list){cursor(c);await sleep(55+Math.random()*95);if(!ok())return false;c.classList.add('on')}return true};
+  pens.forEach(p=>{p.getAnimations().forEach(a=>a.cancel());p.style.strokeDashoffset=1});
+  chs.forEach(c=>c.classList.remove('on'));
+  ink.setAttribute('mask','url(#pen)');lock.classList.add('typing');
+  cursor(chs[0],true);await sleep(450);if(!ok())return;
+  if(!await type(chs.slice(0,3)))return;
+  cursor(null);await sleep(140);if(!ok())return;
+  for(const p of pens){
+    await p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:Math.max(140,p.getTotalLength()*2.2),easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).finished.catch(()=>{});
+    if(!ok())return;await sleep(50);if(!ok())return;
+  }
+  await sleep(110);if(!ok())return;
+  if(!await type(chs.slice(3,8)))return;
+  cursor(chs[8],true);await sleep(2200);if(!ok())return;
+  cursor(null);lock.classList.remove('typing');ink.removeAttribute('mask');
+}
+lock.onclick=writeTitle;
+document.getElementById('y').textContent=new Date().getFullYear();
+show();
+</script>
+</body>
+</html>
