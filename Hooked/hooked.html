@@ -1,251 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Hooked</title>
-        <link rel="stylesheet" type="text/css" href="static/style.css" />
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-    </head>
-    <body>
-        <table id="myTable">
-            <tr id="row_1">
-                <td id="main_td">
-                    <button
-                        id="main_button"
-                        class="cell"
-                        onclick="main_toggle()"
-                        type="button"
-                    >Uncheck All</button>
-                </td>
-                <td class="cell"
-                    id="outer_td_Verse">
-                    <button
-                        id="outer_btn_Verse"
-                        class="Verse Label"
-                        onclick="outer_toggle( 'Verse' )"
-                        type="button"
-                    >Verse</button>
-                </td>
-                <td class="cell"
-                    id="outer_td_Chorus">
-                    <button
-                        id="outer_btn_Chorus"
-                        class="Chorus Label"
-                        onclick="outer_toggle( 'Chorus' )"
-                        type="button"
-                    >Chorus</button>
-                </td>
-                <td class="cell"
-                    id="outer_td_Bridge">
-                    <button
-                        id="outer_btn_Bridge"
-                        class="Bridge Label"
-                        onclick="outer_toggle( 'Bridge' )"
-                        type="button"
-                    >Bridge</button>
-                </td>
-            </tr>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hooked · The Poet Coder</title>
+  <meta name="description" content="One song, four guitar parts, dealt as a hand of cards. Face-up cards play.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=DM+Mono:wght@400;500&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <!-- suit pips -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="s-spade" viewBox="0 0 100 100"><path d="M50 3C42 19 8 37 8 61c0 14 10 22 21 22 8 0 14-4 18-10-1 10-5 17-13 23h32c-8-6-12-13-13-23 4 6 10 10 18 10 11 0 21-8 21-22C92 37 58 19 50 3Z"/></symbol>
+      <symbol id="s-heart" viewBox="0 0 100 100"><path d="M50 94C46 84 4 60 4 32 4 16 15 6 28 6c10 0 18 6 22 16 4-10 12-16 22-16 13 0 24 10 24 26 0 28-42 52-46 62Z"/></symbol>
+      <symbol id="s-diamond" viewBox="0 0 100 100"><path d="M50 2Q66 30 88 50 66 70 50 98 34 70 12 50 34 30 50 2Z"/></symbol>
+      <symbol id="s-club" viewBox="0 0 100 100"><circle cx="50" cy="27" r="20"/><circle cx="27" cy="59" r="20"/><circle cx="73" cy="59" r="20"/><path d="M40 38h20v28H40z"/><path d="M46 62h8c0 14 4 24 14 34H32c10-10 14-20 14-34Z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5.8v12.4a1 1 0 0 1-1.55.83L9.5 13a1.2 1.2 0 0 1 0-2l8.95-6.03A1 1 0 0 1 20 5.8Z"/></symbol>
+    </defs>
+  </svg>
 
-            <tr id="row_2">
-                <td class="cell"
-                    id="outer_td_Clean.Rhythm">
-                        <audio id="Clean.Rhythm">
-                            <source src="static/media/cr.mp3" type="audio/mpeg">
-                        </audio>
-                    <button
-                        id="outer_btn_Clean.Rhythm"
-                        class="Label CleanRhythm"
-                        onclick="outer_toggle( 'Clean.Rhythm' )"
-                        type="button"
-                    >Clean Rhythm</button>
-                </td>
-                <td class="cell"
-                    id="inner_td_Clean.Rhythm.Verse">
-                    <input
-                        id="Clean.Rhythm.Verse"
-                        class="Verse CleanRhythm CHK spade"
-                        value="Clean.Rhythm.Verse"
-                        onchange="inner_toggle( 'Clean.Rhythm.Verse' )"
-                        type="checkbox">
-                </td>
-                <td class="cell"
-                    id="inner_td_Clean.Rhythm.Chorus">
-                    <input
-                        id="Clean.Rhythm.Chorus"
-                        class="Chorus CleanRhythm CHK spade"
-                        value="Clean.Rhythm.Chorus"
-                        onchange="inner_toggle( 'Clean.Rhythm.Chorus' )"
-                        type="checkbox">
-                </td>
-                <td class="cell"
-                    id="inner_td_Clean.Rhythm.Bridge">
-                    <input
-                        id="Clean.Rhythm.Bridge"
-                        class="Bridge CleanRhythm CHK spade"
-                        value="Clean.Rhythm.Bridge"
-                        onchange="inner_toggle( 'Clean.Rhythm.Bridge' )"
-                        type="checkbox">
-                </td>
-            </tr>
+  <a class="back" href="/">&larr; The Poet Coder</a>
 
-            <tr id="row_3">
-                <td class="cell"
-                    id="outer_td_Clean.Lead">
-                        <audio id="Clean.Lead">
-                            <source src="static/media/cl.mp3" type="audio/mpeg">
-                        </audio>
-                    <button
-                        id="outer_btn_Clean.Lead"
-                        class="Label CleanLead"
-                        onclick="outer_toggle( 'Clean.Lead' )"
-                        type="button"
-                    >Clean Lead</button>
-                </td>
-                <td class="cell"
-                    id="inner_td_Clean.Lead.Verse">
-                    <input
-                        id="Clean.Lead.Verse"
-                        class="Verse CleanLead CHK clover"
-                        value="Clean.Lead.Verse"
-                        onchange="inner_toggle( 'Clean.Lead.Verse' )"
-                        type="checkbox">
-                </td>
-                <td class="cell"
-                    id="inner_td_Clean.Lead.Chorus">
-                    <input
-                        id="Clean.Lead.Chorus"
-                        class="Chorus CleanLead CHK clover"
-                        value="Clean.Lead.Chorus"
-                        onchange="inner_toggle( 'Clean.Lead.Chorus' )"
-                        type="checkbox">
-                </td>
-                <td class="cell"
-                    id="inner_td_Clean.Lead.Bridge">
-                    <input
-                        id="Clean.Lead.Bridge"
-                        class="Bridge CleanLead CHK clover"
-                        value="Clean.Lead.Bridge"
-                        onchange="inner_toggle( 'Clean.Lead.Bridge' )"
-                        type="checkbox">
-                </td>
-            </tr>
+  <div class="table">
+    <main class="felt">
+      <header class="title">
+        <svg class="arc" viewBox="0 0 1000 215" role="img" aria-labelledby="ttl">
+          <title id="ttl">Hooked</title>
+          <path id="arc1" d="M90 40Q500 176 910 40" fill="none"/>
+          <path id="arc2" d="M110 118Q500 262 890 118" fill="none"/>
+          <text class="arc-title"><textPath href="#arc1" startOffset="50%" text-anchor="middle">HOOKED</textPath></text>
+          <text class="arc-tag"><textPath href="#arc2" startOffset="50%" text-anchor="middle">One song &middot; four parts &middot; face-up cards play</textPath></text>
+        </svg>
+        <p class="rules">Each row is a guitar part, each column a section of the song. Flip any card to change the hand, even mid-song.</p>
+      </header>
 
-            <tr id="row_4">
-                <td class="cell"
-                    id="outer_td_Distorted.Rhythm">
-                        <audio id="Distorted.Rhythm">
-                            <source src="static/media/dr.mp3" type="audio/mpeg">
-                        </audio>
-                    <button
-                        id="outer_btn_Distorted.Rhythm"
-                        class="Label DistortedRhythm"
-                        onclick="outer_toggle( 'Distorted.Rhythm' )"
-                        type="button"
-                    >Distorted Rhythm</button>
-                </td>
-                <td class="cell"
-                    id="inner_td_Distorted.Rhythm.Verse">
-                    <input
-                        id="Distorted.Rhythm.Verse"
-                        class="Verse DistortedRhythm CHK diamond"
-                        value="Distorted.Rhythm.Verse"
-                        onchange="inner_toggle( 'Distorted.Rhythm.Verse' )"
-                        type="checkbox">
-                </td>
-                <td class="cell"
-                    id="inner_td_Distorted.Rhythm.Chorus">
-                    <input
-                        id="Distorted.Rhythm.Chorus"
-                        class="Chorus DistortedRhythm CHK diamond"
-                        value="Distorted.Rhythm.Chorus"
-                        onchange="inner_toggle( 'Distorted.Rhythm.Chorus' )"
-                        type="checkbox">
-                </td>
-                <td class="cell"
-                    id="inner_td_Distorted.Rhythm.Bridge">
-                    <input
-                        id="Distorted.Rhythm.Bridge"
-                        class="Bridge DistortedRhythm CHK diamond"
-                        value="Distorted.Rhythm.Bridge"
-                        onchange="inner_toggle( 'Distorted.Rhythm.Bridge' )"
-                        type="checkbox">
-                </td>
-            </tr>
+      <div class="play-area">
+        <section class="mixer" id="mixer" aria-label="Your hand: guitar parts by song section">
+          <!-- cards, chips and section labels are dealt by script.js -->
+        </section>
 
-            <tr id="row_5">
-                <td class="cell"
-                    id="outer_td_Distorted.Lead">
-                        <audio id="Distorted.Lead">
-                            <source src="static/media/dl.mp3" type="audio/mpeg">
-                        </audio>
-                    <button
-                        id="outer_btn_Distorted.Lead"
-                        class="Label DistortedLead"
-                        onclick="outer_toggle( 'Distorted.Lead' )"
-                        type="button"
-                    >Distorted Lead</button>
-                </td>
-                <td class="cell"
-                    id="inner_td_Distorted.Lead.Verse">
-                    <input
-                        id="Distorted.Lead.Verse"
-                        class="Verse DistortedLead CHK heart"
-                        value="Distorted.Lead.Verse"
-                        onchange="inner_toggle( 'Distorted.Lead.Verse' )"
-                        type="checkbox">
-                </td>
-                <td class="cell"
-                    id="inner_td_Distorted.Lead.Chorus">
-                    <input
-                        id="Distorted.Lead.Chorus"
-                        class="Chorus DistortedLead CHK heart"
-                        value="Distorted.Lead.Chorus"
-                        onchange="inner_toggle( 'Distorted.Lead.Chorus' )"
-                        type="checkbox">
-                </td>
-                <td class="cell"
-                    id="inner_td_Distorted.Lead.Bridge">
-                    <input
-                        id="Distorted.Lead.Bridge"
-                        class="Bridge DistortedLead CHK heart"
-                        value="Distorted.Lead.Bridge"
-                        onchange="inner_toggle( 'Distorted.Lead.Bridge' )"
-                        type="checkbox">
-                </td>
-            </tr>
+        <aside class="dealer" aria-label="Dealer controls">
+          <div class="transport">
+            <button id="restart" class="puck small" type="button" aria-label="Start over" title="Start over (0)"><svg><use href="#i-restart"/></svg><small>Again</small></button>
+            <button id="play" class="puck dealer-btn" type="button" aria-label="Play" disabled><svg id="playIcon"><use href="#i-play"/></svg><small id="playLab">Play</small></button>
+            <button id="stop" class="puck small" type="button" aria-label="Stop" title="Stop"><svg><use href="#i-stop"/></svg><small>Stop</small></button>
+            <div class="deck-wrap">
+              <button id="deck" class="corner deck" type="button" aria-label="Flip every card" title="Flip every card"><i></i><i></i><i></i></button>
+              <span>Flip all</span>
+            </div>
+          </div>
 
-            <tr id="row_6">
-                <td id="progressCell" colspan="4">
-                    <div id="myProgress">
-                        <div id="myBar"></div>
-                    </div>
-                </td>
-            </tr>
+          <div class="readout"><span id="time">0:00 / 1:06</span><span id="status" role="status">Shuffling the deck&hellip;</span></div>
 
-            <tr id="row_7">
-                <td><div class="panelbuttons"><button
-                    id="play_button"
-                    onclick="play_all()"
-                    type="button"
-                >Play</button></div></td>
-                <td><div class="panelbuttons"><button
-                    id="pause_button"
-                    onclick="pause_all()"
-                    type="button"
-                >Pause</button></div></td>
-                <td><div class="panelbuttons"><button
-                    id="start_over_button"
-                    onclick="start_over()"
-                    type="button"
-                >Start Over</button></div></td>
-                <td><div class="panelbuttons"><button
-                    id="stop_button"
-                    onclick="stop_all()"
-                    type="button"
-                >Stop</button></div></td>
-            </tr>
+          <div class="timeline" id="timeline" tabindex="0" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="66" aria-valuenow="0">
+            <div class="tl-track"><div class="tl-fill" id="tlFill"></div></div>
+            <div class="chip tl-chip" id="tlChip"></div>
+          </div>
 
-        </table>
-        <script type="text/javascript" src="static/script.js"></script>
-    </body>
+          <div class="presets" aria-label="House mixes">
+            <span class="lab">House mixes</span>
+            <button type="button" data-preset="full">Full band</button>
+            <button type="button" data-preset="build">Build-up</button>
+            <button type="button" data-preset="clean">Unplugged</button>
+            <button type="button" data-preset="dirty">Cranked</button>
+            <button type="button" data-preset="rhythm">Rhythm only</button>
+            <button type="button" data-preset="shuffle">Roll the dice</button>
+          </div>
+
+          <div class="footer-row">
+            <button type="button" id="share" class="share">Copy link to this hand</button>
+            <button type="button" id="sfx" class="sfx" aria-pressed="true">Card sounds: on</button>
+          </div>
+
+          <p class="keys"><kbd>space</kbd> play/pause &middot; <kbd>1</kbd>&ndash;<kbd>4</kbd> flip a part in the current section &middot; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> seek &middot; <kbd>0</kbd> start over</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script src="static/script.js"></script>
+</body>
 </html>
